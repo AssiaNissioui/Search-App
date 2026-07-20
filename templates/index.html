@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9arn.ma — Comparez les prix au Maroc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="zellige-bg" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <div class="brand">
+      <span class="brand__mark">9</span><span class="brand__name">arn<span class="brand__dot">.ma</span></span>
+    </div>
+    <nav class="topbar__nav">
+      <span class="pill">{{ stores_label|default('Jumia.ma · Electroplanet · Ebay.ma') }}</span>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="hero__eyebrow">Moteur de comparaison — matériel &amp; electronique</p>
+    <h1 class="hero__title">Tapez un produit.<br>On fouille tout le souk pour vous.</h1>
+    <p class="hero__sub">9arn cherche en meme temps sur Jumia.ma, Electroplanet et les autres boutiques marocaines, puis classe les resultats du moins cher au plus cher.</p>
+
+    <form id="search-form" class="searchbar" autocomplete="off">
+      <input
+        type="text"
+        id="search-input"
+        class="searchbar__input"
+        placeholder="ex : laptop i5, iPhone 13, TV 55 pouces..."
+        aria-label="Rechercher un produit"
+        required
+      >
+      <button type="submit" class="searchbar__btn">Comparer</button>
+    </form>
+
+    {% if demo_mode %}
+    <p class="demo-flag">Mode demo — resultats simules. Passez <code>DEMO_MODE = False</code> dans config.py pour interroger les vrais sites (necessite une connexion internet reelle).</p>
+    {% endif %}
+  </section>
+
+  <section id="status" class="status" hidden></section>
+
+  <section id="results-meta" class="results-meta" hidden></section>
+
+  <section id="results" class="results-grid" hidden></section>
+
+  <section id="empty-state" class="empty-state" hidden>
+    <p>Aucun resultat. Essayez un autre mot-cle, ou verifiez que les selecteurs du scraper correspondent encore au site.</p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>9arn.ma — outil de comparaison de prix. Les prix affiches proviennent des sites listes et peuvent varier a tout moment.</p>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
